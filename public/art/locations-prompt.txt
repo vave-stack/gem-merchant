@@ -1,0 +1,13 @@
+Generation method: built-in image_gen tool. Original environment illustrations.
+Asset: locations.png; compressed display derivative: locations.webp.
+Layout: 3 columns x 1 row, equal square cells. Use background-size:300% 100% with background-position-x:0%/50%/100%.
+Left: gemstone mountain mine. Middle: Renaissance trading harbor. Right: jeweler workshop.
+
+Use case: stylized-concept.
+Asset type: ONE environment illustration sprite atlas for an original Renaissance gemstone trading board game. This is the painted scenery shown inside collectible trading cards.
+Create a wide landscape image with EXACTLY THREE columns and ONE row of equally sized SQUARE scene cells (3:1 total aspect ratio). No margins, no gutters, no grid lines, no picture frames, no text, no letters, no numbers, no watermarks. Each scene must be fully contained within its third of the canvas. Each cell is a complete scene that can be cropped independently.
+Style: Exquisite softly painted Renaissance board-game artwork, softly realistic oil illustration, rich atmospheric depth and confident painterly forms, natural jewel tones, warm light, detailed but very readable silhouettes at small card size. Cohesive with dignified Renaissance oil portraits. Not photorealistic, not flat vector, not UI mockup.
+LEFT SQUARE: A magnificent emerald and turquoise mountain valley gemstone mine, a winding stone path into a dark mine entrance, rough mineral outcrops, handcarts and timber scaffolding, tiny distant miners to indicate scale. Beautiful mountain forms in teal green, warm morning sun on rocks. Foreground richly textured jade-colored stone with some glinting gems, atmospheric mountains behind. Clear mine theme.
+MIDDLE SQUARE: A prosperous Renaissance Mediterranean trading harbor, elegant tall sailing ships with cream sails, turquoise water, warm terracotta roofs and pale stone arches and arcades, crates near the pier, tiny merchants in the distance. Golden afternoon light, painterly reflections, distinctive ships and architecture readable at small size. Clear trade and transport theme.
+RIGHT SQUARE: An opulent Renaissance jeweler's workshop and palace jewelry shop, warm honey-gold light, jewel-strewn wooden workbench in the foreground, small polished ruby emerald and sapphire gems beside a delicate gold necklace, vaulted arches and rich carved cabinets behind. A tiny artisan at the back bench, not a portrait. Fine craft and prosperity conveyed with strong luminous focal point. Clear jewelry craftsmanship theme.
+Balanced detailed composition in each square; foreground/midground/background with no giant human figures. Do not put any element across scene-cell boundaries. Exact uniform 3 by 1 square grid is essential for CSS sprite atlas use.

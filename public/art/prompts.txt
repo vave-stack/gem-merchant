@@ -1,0 +1,38 @@
+Generation method: built-in image_gen tool. Original fictional characters.
+Asset: characters.png; compressed display derivative: characters.webp.
+Layout: 4 columns x 2 rows; 1774 x 887 pixels. Use background-size:400% 200% for a square portrait container.
+Top row left to right: emerald merchant, burgundy merchant, blue merchant, amber merchant.
+Bottom row left to right: emerald duke, crimson countess, golden marquis, orange cat mascot.
+
+Use case: stylized-concept.
+Asset type: ONE production-ready character portrait sprite atlas for an original Renaissance jewel-trading board game.
+Create a landscape 2:1 image, exactly FOUR columns by TWO rows, eight equally sized SQUARE portrait cells. Each cell occupies exactly one quarter of image width and half of image height. No margins, no gutters, no grid lines, no frames, no captions, no letters, no watermark. Seamlessly dark backgrounds separate the subjects naturally. Do not create a UI mockup.
+All eight portraits share exquisite softly painted realistic storybook board-game artwork, Renaissance oil illustration, luminous expressive eyes and clear facial silhouettes, soft warm light on faces against dark teal and umber backgrounds, richly textured velvet, brocade and restrained gold jewelry. Original fictional characters only. Bust portraits centered in their own cells, full head and headwear comfortably inside each cell, eyes at the upper third, shoulders at bottom; no person or prop crosses a cell boundary. Intended to remain readable at small avatar sizes. Friendly sophisticated trading-game tone, distinct personalities, painterly detail rather than photoreal photographs.
+TOP ROW from left to right:
+1. Young confident male gem merchant with dark wavy hair, clean-shaven, emerald green doublet and cream collar, small gold clasp, curious friendly half smile.
+2. Mature clever female gem merchant with dark auburn hair pinned up under a subtle burgundy cap, wine red velvet dress, tiny pearl earrings, assured knowing smile.
+3. Middle-aged warm bearded seafaring merchant, dark brown beard and slightly weathered face, deep blue Renaissance coat, simple blue cap, jovial expression.
+4. Young adventurous woman trader with warm brown skin, gold-colored silk headscarf and amber clothing, bright eyes and playful confident smile.
+BOTTOM ROW from left to right:
+5. Elder distinguished duke with silver hair and short silver beard, stately emerald velvet Renaissance robe with a tasteful chain of office, thoughtful dignified face.
+6. Elegant noble countess with reddish brown hair and a pearl diadem, crimson brocade gown, pearl necklace, poised amused expression.
+7. Noble marquis with dark neatly trimmed beard and golden brown Renaissance clothing, decorative gold cap, polished courteous expression.
+8. Adorable fluffy orange tabby cat mascot, head and upper body, bright green eyes, a tiny emerald velvet collar with a gold jewel pendant, mischievous friendly look, consistent painterly illustration style.
+Keep each face large, beautifully painted, centered, clearly distinct. Do not add text or borders. Exact uniform 4 by 2 grid layout is essential for CSS sprite atlas use.
+
+
+===== ENVIRONMENT ATLAS =====
+
+Generation method: built-in image_gen tool. Original environment illustrations.
+Asset: locations.png; compressed display derivative: locations.webp.
+Layout: 3 columns x 1 row, equal square cells. Use background-size:300% 100% with background-position-x:0%/50%/100%.
+Left: gemstone mountain mine. Middle: Renaissance trading harbor. Right: jeweler workshop.
+
+Use case: stylized-concept.
+Asset type: ONE environment illustration sprite atlas for an original Renaissance gemstone trading board game. This is the painted scenery shown inside collectible trading cards.
+Create a wide landscape image with EXACTLY THREE columns and ONE row of equally sized SQUARE scene cells (3:1 total aspect ratio). No margins, no gutters, no grid lines, no picture frames, no text, no letters, no numbers, no watermarks. Each scene must be fully contained within its third of the canvas. Each cell is a complete scene that can be cropped independently.
+Style: Exquisite softly painted Renaissance board-game artwork, softly realistic oil illustration, rich atmospheric depth and confident painterly forms, natural jewel tones, warm light, detailed but very readable silhouettes at small card size. Cohesive with dignified Renaissance oil portraits. Not photorealistic, not flat vector, not UI mockup.
+LEFT SQUARE: A magnificent emerald and turquoise mountain valley gemstone mine, a winding stone path into a dark mine entrance, rough mineral outcrops, handcarts and timber scaffolding, tiny distant miners to indicate scale. Beautiful mountain forms in teal green, warm morning sun on rocks. Foreground richly textured jade-colored stone with some glinting gems, atmospheric mountains behind. Clear mine theme.
+MIDDLE SQUARE: A prosperous Renaissance Mediterranean trading harbor, elegant tall sailing ships with cream sails, turquoise water, warm terracotta roofs and pale stone arches and arcades, crates near the pier, tiny merchants in the distance. Golden afternoon light, painterly reflections, distinctive ships and architecture readable at small size. Clear trade and transport theme.
+RIGHT SQUARE: An opulent Renaissance jeweler's workshop and palace jewelry shop, warm honey-gold light, jewel-strewn wooden workbench in the foreground, small polished ruby emerald and sapphire gems beside a delicate gold necklace, vaulted arches and rich carved cabinets behind. A tiny artisan at the back bench, not a portrait. Fine craft and prosperity conveyed with strong luminous focal point. Clear jewelry craftsmanship theme.
+Balanced detailed composition in each square; foreground/midground/background with no giant human figures. Do not put any element across scene-cell boundaries. Exact uniform 3 by 1 square grid is essential for CSS sprite atlas use.
