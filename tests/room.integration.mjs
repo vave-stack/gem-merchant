@@ -1,3 +1,4 @@
+import {legalBoardLines} from '../lib/game.ts';
 import assert from 'node:assert/strict';
 const base=process.env.TEST_ORIGIN||'http://127.0.0.1:5173';
 const tokens=Array.from({length:5},()=>crypto.randomUUID());
@@ -11,7 +12,7 @@ await call(1,{op:'start',id,revision:r.revision},400);
 r=await call(0,{op:'start',id,revision:r.revision});assert.equal(r.game.status,'playing');assert.equal(r.game.players.length,4);
 await call(1,{op:'act',id,revision:r.revision,action:{type:'take',ids:[0]}},400);
 const old=r.revision;
-r=await call(0,{op:'act',id,revision:r.revision,action:{type:'take',ids:[0,1,2]}});
+r=await call(0,{op:'act',id,revision:r.revision,action:{type:'gather',cells:legalBoardLines(r.game).find(x=>x.length===3)||legalBoardLines(r.game)[0]}});
 assert.equal(r.game.turn,1);
 await call(0,{op:'act',id,revision:old,action:{type:'take',ids:[0]}},409);
 let reconnect=await call(0,{op:'join',id});assert.equal(reconnect.pid,r.game.players[0].id);assert.equal(reconnect.revision,r.revision);assert.ok(!('keys' in reconnect));
