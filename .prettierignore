@@ -1,0 +1,37 @@
+# Generated and checkout-local state
+node_modules/
+dist/
+.next/
+.vinext/
+.wrangler/
+.sites-runtime/
+.agents/
+.codex/
+outputs/
+work/
+coverage/
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+
+# Preserve the upstream scaffold and vendored code
+components/ui/
+components/connector-error.tsx
+hooks/
+lib/connector*
+lib/utils.ts
+scripts/
+worker/
+vendor/
+examples/
+app/chatgpt-auth.ts
+drizzle/
+public/
+cloudflare-env.d.ts
+components.json
+drizzle.config.ts
+eslint.config.mjs
+next.config.ts
+postcss.config.mjs
+tsconfig.json
+vite.config.ts

@@ -4,8 +4,14 @@ import { createGame, player } from '../lib/game.ts';
 import { getCharacterLine, getMerchantTitle, merchants, nobles } from '../lib/characters.ts';
 
 test('portraits and voices match the seven atlas characters', () => {
-  assert.deepEqual(merchants.map(character => character.portrait), [0, 1, 2, 3]);
-  assert.deepEqual(nobles.map(character => character.portrait), [4, 5, 6]);
+  assert.deepEqual(
+    merchants.map((character) => character.portrait),
+    [0, 1, 2, 3],
+  );
+  assert.deepEqual(
+    nobles.map((character) => character.portrait),
+    [4, 5, 6],
+  );
   assert.equal(merchants[1].name, '维多利亚');
 });
 

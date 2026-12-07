@@ -1,126 +1,1038 @@
 /* Compact play view. Information stays on opaque surfaces, outside artwork. */
-.board-tabs,.mobile-summary,.mobile-discounts{display:none}
-.in-game .topbar{height:52px;padding:0 22px}
-.in-game .brand{font-size:17px;gap:8px}
-.in-game .brand-icon{width:30px;height:30px;border-radius:6px}
-.in-game .brand-icon svg{width:18px}
-.in-game .brand small{font-size:6px;letter-spacing:2px}
-.in-game>.footer{display:none}
-.in-game .table-page{max-width:1720px;width:100%;padding:8px 16px;height:calc(100dvh - 52px);min-height:580px}
-.in-game .table-heading{height:30px;margin:0 0 8px;padding:0 0 6px;flex-wrap:nowrap;gap:8px}
-.in-game .table-heading .text-button{font-size:11px}
-.in-game .table-flavor{display:none}
-.in-game .game-layout{height:calc(100% - 38px);min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr) 215px;gap:12px}
-.in-game .players-panel,.in-game .right-panel{display:block;grid-column:auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8a9c7c #17251f;padding:2px 3px}
-.in-game .players-panel>.eyebrow,.in-game .players-panel>h2{display:none}
-.in-game .player-panel{padding:8px;margin:0 0 8px;min-width:0}
-.in-game .merchant-identity{gap:8px;padding:0 0 5px;margin:0 0 5px}
-.in-game .merchant-identity .portrait{width:36px;height:36px;border-width:1px;border-radius:18px 18px 4px 4px;box-shadow:none}
-.in-game .merchant-intro strong{font-size:12px}
-.in-game .merchant-intro small,.in-game .merchant-intro em,.in-game .character-line,.in-game .merchant-rank{display:none}
-.in-game .player-top{gap:6px}
-.in-game .player-top strong{font-size:10px;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.in-game .player-top small{font-size:8px}
-.in-game .seat-number{display:none}
-.in-game .player-points{font-size:22px;line-height:1}
-.in-game .score-track{height:3px;margin:5px 0}
-.in-game .mini-wallet{padding:0;gap:4px}
-.in-game .mini-wallet>span{font-size:11px;gap:2px;flex-direction:row}
-.in-game .mini-wallet .jewel{width:13px;height:13px}
-.in-game .bonuses{margin-top:5px;padding-top:5px;gap:5px}
-.in-game .bonuses>span{width:18px;height:18px;font-size:10px}
-.in-game .bonuses small{font-size:8px}
-.in-game .player-meta{margin-top:5px;padding-top:4px;font-size:9px}
-.in-game .log{padding:7px 9px;margin:8px 0 0;max-height:135px;overflow:auto}
-.in-game .log summary{cursor:pointer;font-size:11px;color:#d8c28c}
-.in-game .log p{padding:5px 0;font-size:10px}
-.in-game .market-panel{grid-column:auto;padding:10px;min-height:0;display:grid;grid-template-areas:'turn' 'event' 'label' 'cards' 'bank';grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:7px}
-.in-game .turn-banner{grid-area:turn;padding:7px 11px;min-height:35px;gap:8px}
-.in-game .turn-banner strong{font-size:12px}
-.in-game .turn-banner small{display:none}
-.in-game .turn-mark svg{width:18px;height:18px}
-.in-game .event-bar{grid-area:event;margin:0;padding:4px 8px;font-size:10px}
-.in-game .market-label{grid-area:label;margin:0;height:20px}
-.in-game .market-label h2{font-size:13px}
-.in-game .market-label>span{font-size:10px;color:#b6c2ac}
-.in-game .market-cards{grid-area:cards;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:9px;min-height:0}
-.in-game .market-row{min-height:0;padding:0 2px 0 5px;margin:0;gap:10px;align-items:stretch}
-.in-game .deck-back{width:30px;flex-basis:30px;height:auto;max-height:120px;align-self:center;min-height:70%;gap:5px;border-radius:4px}
-.in-game .deck-back strong{font-size:18px}
-.in-game .deck-back svg{width:15px;height:15px}
-.in-game .deck-back span{font-size:8px;letter-spacing:1px}
-.in-game .card-grid{gap:9px;min-height:0;height:100%}
-.in-game .trade-card{display:grid;grid-template-rows:28px minmax(12px,1fr) 41px;min-height:0;height:100%;border:2px solid #b5a27a;overflow:hidden;box-shadow:0 2px 4px #0006;border-radius:7px;position:relative}
-.in-game .trade-card:hover:not(:disabled){transform:translateY(-2px);border-color:#f3dfae;box-shadow:0 4px 12px #0007}
-.in-game .trade-card.can-buy,.in-game .trade-card.can-buy:hover:not(:disabled),.in-game .reserve-card.can-buy{border:2px solid #63f3a9;box-shadow:0 0 0 2px #63f3a92e,0 0 16px #39dc7559}
-.in-game .card-statbar{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 7px;background:#10232b;border-bottom:1px solid #c5b788;z-index:1;min-width:0;line-height:1}
-.in-game .card-prestige{display:inline-flex;align-items:center;gap:4px;color:#ffe2a0;flex-shrink:0}
-.in-game .card-prestige b{font:bold 20px/1 Georgia,serif;text-shadow:none}
-.in-game .card-bonus{display:inline-flex;align-items:center;gap:4px;background:#10232b;color:#f7f8ed;white-space:nowrap;min-width:0}
-.in-game .card-bonus b{font-size:11px;font-weight:600}
-.in-game .card-bonus .jewel{width:19px;height:19px;filter:drop-shadow(0 1px 1px #000)}
-.in-game .card-scene{height:auto;min-height:0;position:relative;border:0;overflow:hidden}
-.in-game .card-scene:after{background:linear-gradient(0deg,#0002,transparent 50%);z-index:0}
-.in-game .buy-ribbon{position:absolute;z-index:2;bottom:3px;right:3px;display:inline-flex;align-items:center;gap:3px;background:#8dffc0;color:#06381c;border:1px solid #124c2d;border-radius:4px;font-size:10px;font-weight:800;line-height:1;padding:4px 6px;box-shadow:0 2px 6px #0005}
-.in-game .card-info{padding:4px 6px;background:#e8ddbd;min-width:0}
-.in-game .card-info>span{font-size:10px;line-height:12px;margin:0 0 3px;color:#293528}
-.in-game .costs{gap:4px;min-height:16px;flex-wrap:nowrap}
-.in-game .costs span{width:16px;height:16px;flex:0 0 16px;font-size:10px;font-weight:800;background:var(--gem);color:#10232b;border:1px solid #314534;box-shadow:none;line-height:1}
-.in-game .bank-panel{grid-area:bank;padding:8px 11px;margin:0;min-width:0}
-.in-game .bank-heading h2{font-size:12px}
-.in-game .bank-heading>span{font-size:9px}
-.in-game .bank-tokens{margin:9px 0 8px;gap:8px;justify-content:space-evenly}
-.in-game .bank-token{width:37px;height:37px;box-shadow:0 3px 0 #0c1a20;outline-offset:-4px}
-.in-game .bank-token .jewel{width:24px;height:24px}
-.in-game .token-wrap{gap:4px}
-.in-game .token-wrap>span{margin:0;font-size:9px}
-.in-game .token-wrap small,.in-game .double{font-size:9px;line-height:13px}
-.in-game .token-stock{width:16px;min-width:16px;height:16px;line-height:14px;font-size:9px}
-.in-game .bank-actions{padding-top:6px;gap:9px;flex-wrap:nowrap}
-.in-game .bank-actions>span{font-size:10px}
-.in-game .bank-actions .primary{padding:6px 13px;font-size:11px}
-.in-game .bank-actions .text-button{font-size:10px;padding:3px}
-.in-game .nobles-panel,.in-game .reserve-panel{padding:9px;margin-bottom:9px}
-.in-game .panel-title{gap:6px}
-.in-game .panel-title h2{font-size:12px}
-.in-game .panel-title svg{width:15px;height:15px}
-.in-game .nobles-panel>.subtle{font-size:9px;margin:6px 0;line-height:1.5}
-.in-game .noble{gap:7px;padding:6px;margin-top:6px;width:100%}
-.in-game .noble .portrait{width:39px;height:39px}
-.in-game .noble-copy strong{font-size:11px}
-.in-game .noble-copy>small{display:none}
-.in-game .noble-cost{margin-top:3px;gap:4px}
-.in-game .noble-cost>span{font-size:9px;padding:0 2px}
-.in-game .noble-points{font-size:17px;align-self:center}
-.in-game .empty-reserve{padding:9px 0 0}
-.in-game .empty-reserve>svg,.in-game .empty-reserve small{display:none}
-.in-game .empty-reserve p{font-size:10px;margin:0}
-.in-game .reserve-card{padding:5px 6px;margin-top:5px;gap:6px}
-.in-game .reserve-card .jewel{width:18px;height:18px}
-.in-game .reserve-card small{font-size:9px}
-.in-game .reserve-card.can-buy small{color:#8dffc0;font-weight:700}
-.in-game .tools-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.in-game .tools-panel button{padding:7px 5px;gap:4px;font-size:10px;justify-content:center}
-.in-game .tools-panel button span{display:none}
-.in-game .court-companion{padding:8px;margin-top:9px}
-.in-game .court-companion .portrait{width:33px;height:33px}
-.in-game .court-companion strong{font-size:10px}
-.in-game .court-companion small{font-size:8px}
-.in-game .court-companion .cat-line{min-height:0;font-size:10px;padding-top:6px;margin-top:6px;line-height:1.6}
-@media(min-width:1500px){.in-game .game-layout{grid-template-columns:210px minmax(0,1fr) 240px}.in-game .trade-card{grid-template-rows:34px minmax(12px,1fr) 48px}.in-game .card-prestige b{font-size:24px}.in-game .card-bonus b{font-size:13px}.in-game .card-info>span{font-size:12px;line-height:15px}.in-game .costs span{width:20px;height:20px;flex-basis:20px;font-size:12px}}
-@media(max-width:1050px) and (min-width:761px){.in-game .game-layout{grid-template-columns:160px minmax(0,1fr) 180px;gap:8px}.in-game .table-page{padding:8px}.in-game .market-panel{padding:7px}.in-game .market-row{gap:6px}.in-game .card-grid{gap:5px}.in-game .deck-back{width:19px;flex-basis:19px}.in-game .deck-back svg,.in-game .deck-back span{display:none}.in-game .card-statbar{padding:3px}.in-game .card-bonus b{font-size:9px}.in-game .card-bonus .jewel{width:14px;height:14px}.in-game .card-prestige b{font-size:17px}.in-game .card-prestige svg{width:10px}.in-game .market-label>span{font-size:8px}.in-game .costs{gap:2px}.in-game .costs span{width:13px;height:13px;flex-basis:13px;font-size:9px}.in-game .mini-wallet{gap:2px}.in-game .mini-wallet>span{font-size:10px}.in-game .mini-wallet .jewel{width:11px}.in-game .bank-heading>span{font-size:8px}.in-game .bank-actions>span{max-width:140px}.in-game .bank-actions .primary{padding:6px 8px}}
-@media(max-width:760px){
- .in-game .topbar{height:44px;padding:0 12px}.in-game .season,.in-game .brand small{display:none}.in-game .brand{font-size:15px}.in-game .brand-icon{width:25px;height:25px}.in-game nav{gap:4px}.in-game .help-button span{display:none}
- .in-game .table-page{height:auto;min-height:0;padding:6px 8px 10px}.in-game .table-heading{height:auto;min-height:25px;margin-bottom:5px;padding-bottom:4px;gap:5px}.in-game .table-heading>div{order:0;width:auto;gap:6px}.in-game .table-heading .subtle{font-size:9px}.in-game .table-heading .mode-badge{font-size:9px;padding:2px 5px}.in-game .table-heading .connection{display:none}.in-game .table-heading .text-button{font-size:10px}
- .board-tabs{display:flex;gap:5px;margin:4px 0 6px}.board-tabs button{flex:1;padding:5px 4px;font-size:11px;background:#1a302a;border-color:#8b94663b}.board-tabs button[aria-pressed=true]{background:#d4bd83;color:#203124;border-color:#eedcaf;font-weight:700}
- .mobile-summary{display:flex;align-items:center;gap:9px;padding:5px 7px;margin:0 0 6px;background:#1b2b27;border:1px solid #7e946530;border-radius:5px;line-height:1.2}.mobile-summary>div{flex:1;display:flex;justify-content:space-around;gap:4px}.mobile-summary>div>span{display:flex;gap:2px;align-items:center;font-size:11px}.mobile-summary .jewel{width:14px;height:14px}.summary-score{display:flex;gap:3px;align-items:center;color:#f3dca2;font-size:11px}.mobile-summary>small{font-size:8px;color:#aebda8}
- .in-game .game-layout{height:auto;display:block}.in-game .players-panel,.in-game .right-panel{display:none;overflow:visible}.in-game .board-view-players .players-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.in-game .board-view-court .right-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}.in-game .board-view-players .market-panel,.in-game .board-view-court .market-panel{display:none}.in-game .players-panel>.log{display:block;grid-column:1/-1}.in-game .players-panel>.text-button{display:inline-flex;grid-column:1/-1}
- .in-game .market-panel{display:grid;padding:7px;gap:5px;min-height:0}.in-game .turn-banner{min-height:29px;padding:5px 7px}.in-game .turn-banner strong{font-size:11px}.in-game .market-label{height:17px}.in-game .market-label h2{font-size:12px}.in-game .market-label>span{font-size:8px}.in-game .market-cards{grid-template-rows:repeat(3,112px);gap:7px}.in-game .market-row{gap:5px;padding-left:3px}.in-game .deck-back{width:17px;flex-basis:17px;min-height:70px;gap:4px}.in-game .deck-back svg,.in-game .deck-back span{display:none}.in-game .deck-back strong{font-size:13px}.in-game .card-grid{gap:5px}
- .in-game .trade-card{grid-template-rows:25px minmax(10px,1fr) 40px;border-radius:5px}.in-game .card-statbar{padding:3px 3px;gap:2px}.in-game .card-prestige{gap:2px}.in-game .card-prestige b{font-size:17px}.in-game .card-prestige svg{width:10px;height:10px}.in-game .card-bonus{gap:2px}.in-game .card-bonus b{font-size:9px}.in-game .card-bonus .jewel{width:13px;height:13px}.in-game .card-info{padding:3px}.in-game .card-info>span{font-size:9px;line-height:10px;margin-bottom:2px}.in-game .costs{gap:2px;min-height:13px}.in-game .costs span{width:12px;height:12px;flex-basis:12px;font-size:9px}.in-game .buy-ribbon{font-size:9px;padding:3px 4px;bottom:2px;right:2px;gap:1px}.in-game .buy-ribbon svg{width:10px;height:10px}
- .in-game .bank-panel{padding:7px;margin:0}.in-game .bank-tokens{margin:7px 0;gap:5px}.in-game .bank-token{width:34px;height:34px}.in-game .bank-token .jewel{width:23px;height:23px}.in-game .bank-heading>span{font-size:8px}.in-game .bank-actions{gap:5px}.in-game .bank-actions>span{font-size:9px;max-width:165px}.in-game .bank-actions .primary{padding:7px 10px;font-size:10px}
- .in-game .player-panel{margin:0}.in-game .mini-wallet>span{font-size:10px}.in-game .mini-wallet .jewel{width:12px;height:12px}.in-game .right-panel .nobles-panel{grid-row:span 2;margin:0}.in-game .right-panel .reserve-panel{margin:0}.in-game .right-panel .tools-panel{grid-column:1/-1;grid-template-columns:1fr 1fr}.in-game .right-panel .court-companion{grid-column:1/-1;margin:0}.in-game .right-panel .noble{gap:5px;padding:5px}.in-game .right-panel .noble .portrait{width:32px;height:32px}.in-game .noble-copy strong{font-size:10px}.in-game .noble-points{font-size:14px}.in-game .noble-cost{gap:2px}.in-game .noble-cost>span{font-size:8px}.in-game .noble-cost .jewel{width:10px;height:10px}
+.board-tabs,
+.mobile-summary,
+.mobile-discounts {
+  display: none;
 }
-@media(max-width:360px){.in-game .table-heading .subtle{font-size:8px}.in-game .card-bonus b{font-size:8px}.in-game .card-bonus .jewel{width:11px}.in-game .card-prestige b{font-size:15px}.in-game .card-prestige svg{display:none}.in-game .costs{gap:1px}.in-game .costs span{width:11px;height:11px;flex-basis:11px;font-size:8px}.in-game .market-label>span{font-size:7px}.mobile-summary{gap:5px}}
+.in-game .topbar {
+  height: 52px;
+  padding: 0 22px;
+}
+.in-game .brand {
+  font-size: 17px;
+  gap: 8px;
+}
+.in-game .brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+}
+.in-game .brand-icon svg {
+  width: 18px;
+}
+.in-game .brand small {
+  font-size: 6px;
+  letter-spacing: 2px;
+}
+.in-game > .footer {
+  display: none;
+}
+.in-game .table-page {
+  max-width: 1720px;
+  width: 100%;
+  padding: 8px 16px;
+  height: calc(100dvh - 52px);
+  min-height: 580px;
+}
+.in-game .table-heading {
+  height: 30px;
+  margin: 0 0 8px;
+  padding: 0 0 6px;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.in-game .table-heading .text-button {
+  font-size: 11px;
+}
+.in-game .table-flavor {
+  display: none;
+}
+.in-game .game-layout {
+  height: calc(100% - 38px);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 215px;
+  gap: 12px;
+}
+.in-game .players-panel,
+.in-game .right-panel {
+  display: block;
+  grid-column: auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8a9c7c #17251f;
+  padding: 2px 3px;
+}
+.in-game .players-panel > .eyebrow,
+.in-game .players-panel > h2 {
+  display: none;
+}
+.in-game .player-panel {
+  padding: 8px;
+  margin: 0 0 8px;
+  min-width: 0;
+}
+.in-game .merchant-identity {
+  gap: 8px;
+  padding: 0 0 5px;
+  margin: 0 0 5px;
+}
+.in-game .merchant-identity .portrait {
+  width: 36px;
+  height: 36px;
+  border-width: 1px;
+  border-radius: 18px 18px 4px 4px;
+  box-shadow: none;
+}
+.in-game .merchant-intro strong {
+  font-size: 12px;
+}
+.in-game .merchant-intro small,
+.in-game .merchant-intro em,
+.in-game .character-line,
+.in-game .merchant-rank {
+  display: none;
+}
+.in-game .player-top {
+  gap: 6px;
+}
+.in-game .player-top strong {
+  font-size: 10px;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.in-game .player-top small {
+  font-size: 8px;
+}
+.in-game .seat-number {
+  display: none;
+}
+.in-game .player-points {
+  font-size: 22px;
+  line-height: 1;
+}
+.in-game .score-track {
+  height: 3px;
+  margin: 5px 0;
+}
+.in-game .mini-wallet {
+  padding: 0;
+  gap: 4px;
+}
+.in-game .mini-wallet > span {
+  font-size: 11px;
+  gap: 2px;
+  flex-direction: row;
+}
+.in-game .mini-wallet .jewel {
+  width: 13px;
+  height: 13px;
+}
+.in-game .bonuses {
+  margin-top: 5px;
+  padding-top: 5px;
+  gap: 5px;
+}
+.in-game .bonuses > span {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+}
+.in-game .bonuses small {
+  font-size: 8px;
+}
+.in-game .player-meta {
+  margin-top: 5px;
+  padding-top: 4px;
+  font-size: 9px;
+}
+.in-game .log {
+  padding: 7px 9px;
+  margin: 8px 0 0;
+  max-height: 135px;
+  overflow: auto;
+}
+.in-game .log summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: #d8c28c;
+}
+.in-game .log p {
+  padding: 5px 0;
+  font-size: 10px;
+}
+.in-game .market-panel {
+  grid-column: auto;
+  padding: 10px;
+  min-height: 0;
+  display: grid;
+  grid-template-areas: 'turn' 'event' 'label' 'cards' 'bank';
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.in-game .turn-banner {
+  grid-area: turn;
+  padding: 7px 11px;
+  min-height: 35px;
+  gap: 8px;
+}
+.in-game .turn-banner strong {
+  font-size: 12px;
+}
+.in-game .turn-banner small {
+  display: none;
+}
+.in-game .turn-mark svg {
+  width: 18px;
+  height: 18px;
+}
+.in-game .event-bar {
+  grid-area: event;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 10px;
+}
+.in-game .market-label {
+  grid-area: label;
+  margin: 0;
+  height: 20px;
+}
+.in-game .market-label h2 {
+  font-size: 13px;
+}
+.in-game .market-label > span {
+  font-size: 10px;
+  color: #b6c2ac;
+}
+.in-game .market-cards {
+  grid-area: cards;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  min-height: 0;
+}
+.in-game .market-row {
+  min-height: 0;
+  padding: 0 2px 0 5px;
+  margin: 0;
+  gap: 10px;
+  align-items: stretch;
+}
+.in-game .deck-back {
+  width: 30px;
+  flex-basis: 30px;
+  height: auto;
+  max-height: 120px;
+  align-self: center;
+  min-height: 70%;
+  gap: 5px;
+  border-radius: 4px;
+}
+.in-game .deck-back strong {
+  font-size: 18px;
+}
+.in-game .deck-back svg {
+  width: 15px;
+  height: 15px;
+}
+.in-game .deck-back span {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.in-game .card-grid {
+  gap: 9px;
+  min-height: 0;
+  height: 100%;
+}
+.in-game .trade-card {
+  display: grid;
+  grid-template-rows: 28px minmax(12px, 1fr) 41px;
+  min-height: 0;
+  height: 100%;
+  border: 2px solid #b5a27a;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #0006;
+  border-radius: 7px;
+  position: relative;
+}
+.in-game .trade-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #f3dfae;
+  box-shadow: 0 4px 12px #0007;
+}
+.in-game .trade-card.can-buy,
+.in-game .trade-card.can-buy:hover:not(:disabled),
+.in-game .reserve-card.can-buy {
+  border: 2px solid #63f3a9;
+  box-shadow:
+    0 0 0 2px #63f3a92e,
+    0 0 16px #39dc7559;
+}
+.in-game .card-statbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 7px;
+  background: #10232b;
+  border-bottom: 1px solid #c5b788;
+  z-index: 1;
+  min-width: 0;
+  line-height: 1;
+}
+.in-game .card-prestige {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffe2a0;
+  flex-shrink: 0;
+}
+.in-game .card-prestige b {
+  font:
+    bold 20px/1 Georgia,
+    serif;
+  text-shadow: none;
+}
+.in-game .card-bonus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #10232b;
+  color: #f7f8ed;
+  white-space: nowrap;
+  min-width: 0;
+}
+.in-game .card-bonus b {
+  font-size: 11px;
+  font-weight: 600;
+}
+.in-game .card-bonus .jewel {
+  width: 19px;
+  height: 19px;
+  filter: drop-shadow(0 1px 1px #000);
+}
+.in-game .card-scene {
+  height: auto;
+  min-height: 0;
+  position: relative;
+  border: 0;
+  overflow: hidden;
+}
+.in-game .card-scene:after {
+  background: linear-gradient(0deg, #0002, transparent 50%);
+  z-index: 0;
+}
+.in-game .buy-ribbon {
+  position: absolute;
+  z-index: 2;
+  bottom: 3px;
+  right: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #8dffc0;
+  color: #06381c;
+  border: 1px solid #124c2d;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 6px;
+  box-shadow: 0 2px 6px #0005;
+}
+.in-game .card-info {
+  padding: 4px 6px;
+  background: #e8ddbd;
+  min-width: 0;
+}
+.in-game .card-info > span {
+  font-size: 10px;
+  line-height: 12px;
+  margin: 0 0 3px;
+  color: #293528;
+}
+.in-game .costs {
+  gap: 4px;
+  min-height: 16px;
+  flex-wrap: nowrap;
+}
+.in-game .costs span {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--gem);
+  color: #10232b;
+  border: 1px solid #314534;
+  box-shadow: none;
+  line-height: 1;
+}
+.in-game .bank-panel {
+  grid-area: bank;
+  padding: 8px 11px;
+  margin: 0;
+  min-width: 0;
+}
+.in-game .bank-heading h2 {
+  font-size: 12px;
+}
+.in-game .bank-heading > span {
+  font-size: 9px;
+}
+.in-game .bank-tokens {
+  margin: 9px 0 8px;
+  gap: 8px;
+  justify-content: space-evenly;
+}
+.in-game .bank-token {
+  width: 37px;
+  height: 37px;
+  box-shadow: 0 3px 0 #0c1a20;
+  outline-offset: -4px;
+}
+.in-game .bank-token .jewel {
+  width: 24px;
+  height: 24px;
+}
+.in-game .token-wrap {
+  gap: 4px;
+}
+.in-game .token-wrap > span {
+  margin: 0;
+  font-size: 9px;
+}
+.in-game .token-wrap small,
+.in-game .double {
+  font-size: 9px;
+  line-height: 13px;
+}
+.in-game .token-stock {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  line-height: 14px;
+  font-size: 9px;
+}
+.in-game .bank-actions {
+  padding-top: 6px;
+  gap: 9px;
+  flex-wrap: nowrap;
+}
+.in-game .bank-actions > span {
+  font-size: 10px;
+}
+.in-game .bank-actions .primary {
+  padding: 6px 13px;
+  font-size: 11px;
+}
+.in-game .bank-actions .text-button {
+  font-size: 10px;
+  padding: 3px;
+}
+.in-game .nobles-panel,
+.in-game .reserve-panel {
+  padding: 9px;
+  margin-bottom: 9px;
+}
+.in-game .panel-title {
+  gap: 6px;
+}
+.in-game .panel-title h2 {
+  font-size: 12px;
+}
+.in-game .panel-title svg {
+  width: 15px;
+  height: 15px;
+}
+.in-game .nobles-panel > .subtle {
+  font-size: 9px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.in-game .noble {
+  gap: 7px;
+  padding: 6px;
+  margin-top: 6px;
+  width: 100%;
+}
+.in-game .noble .portrait {
+  width: 39px;
+  height: 39px;
+}
+.in-game .noble-copy strong {
+  font-size: 11px;
+}
+.in-game .noble-copy > small {
+  display: none;
+}
+.in-game .noble-cost {
+  margin-top: 3px;
+  gap: 4px;
+}
+.in-game .noble-cost > span {
+  font-size: 9px;
+  padding: 0 2px;
+}
+.in-game .noble-points {
+  font-size: 17px;
+  align-self: center;
+}
+.in-game .empty-reserve {
+  padding: 9px 0 0;
+}
+.in-game .empty-reserve > svg,
+.in-game .empty-reserve small {
+  display: none;
+}
+.in-game .empty-reserve p {
+  font-size: 10px;
+  margin: 0;
+}
+.in-game .reserve-card {
+  padding: 5px 6px;
+  margin-top: 5px;
+  gap: 6px;
+}
+.in-game .reserve-card .jewel {
+  width: 18px;
+  height: 18px;
+}
+.in-game .reserve-card small {
+  font-size: 9px;
+}
+.in-game .reserve-card.can-buy small {
+  color: #8dffc0;
+  font-weight: 700;
+}
+.in-game .tools-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.in-game .tools-panel button {
+  padding: 7px 5px;
+  gap: 4px;
+  font-size: 10px;
+  justify-content: center;
+}
+.in-game .tools-panel button span {
+  display: none;
+}
+.in-game .court-companion {
+  padding: 8px;
+  margin-top: 9px;
+}
+.in-game .court-companion .portrait {
+  width: 33px;
+  height: 33px;
+}
+.in-game .court-companion strong {
+  font-size: 10px;
+}
+.in-game .court-companion small {
+  font-size: 8px;
+}
+.in-game .court-companion .cat-line {
+  min-height: 0;
+  font-size: 10px;
+  padding-top: 6px;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+@media (min-width: 1500px) {
+  .in-game .game-layout {
+    grid-template-columns: 210px minmax(0, 1fr) 240px;
+  }
+  .in-game .trade-card {
+    grid-template-rows: 34px minmax(12px, 1fr) 48px;
+  }
+  .in-game .card-prestige b {
+    font-size: 24px;
+  }
+  .in-game .card-bonus b {
+    font-size: 13px;
+  }
+  .in-game .card-info > span {
+    font-size: 12px;
+    line-height: 15px;
+  }
+  .in-game .costs span {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .in-game .game-layout {
+    grid-template-columns: 160px minmax(0, 1fr) 180px;
+    gap: 8px;
+  }
+  .in-game .table-page {
+    padding: 8px;
+  }
+  .in-game .market-panel {
+    padding: 7px;
+  }
+  .in-game .market-row {
+    gap: 6px;
+  }
+  .in-game .card-grid {
+    gap: 5px;
+  }
+  .in-game .deck-back {
+    width: 19px;
+    flex-basis: 19px;
+  }
+  .in-game .deck-back svg,
+  .in-game .deck-back span {
+    display: none;
+  }
+  .in-game .card-statbar {
+    padding: 3px;
+  }
+  .in-game .card-bonus b {
+    font-size: 9px;
+  }
+  .in-game .card-bonus .jewel {
+    width: 14px;
+    height: 14px;
+  }
+  .in-game .card-prestige b {
+    font-size: 17px;
+  }
+  .in-game .card-prestige svg {
+    width: 10px;
+  }
+  .in-game .market-label > span {
+    font-size: 8px;
+  }
+  .in-game .costs {
+    gap: 2px;
+  }
+  .in-game .costs span {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+    font-size: 9px;
+  }
+  .in-game .mini-wallet {
+    gap: 2px;
+  }
+  .in-game .mini-wallet > span {
+    font-size: 10px;
+  }
+  .in-game .mini-wallet .jewel {
+    width: 11px;
+  }
+  .in-game .bank-heading > span {
+    font-size: 8px;
+  }
+  .in-game .bank-actions > span {
+    max-width: 140px;
+  }
+  .in-game .bank-actions .primary {
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 760px) {
+  .in-game .topbar {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .in-game .season,
+  .in-game .brand small {
+    display: none;
+  }
+  .in-game .brand {
+    font-size: 15px;
+  }
+  .in-game .brand-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .in-game nav {
+    gap: 4px;
+  }
+  .in-game .help-button span {
+    display: none;
+  }
+  .in-game .table-page {
+    height: auto;
+    min-height: 0;
+    padding: 6px 8px 10px;
+  }
+  .in-game .table-heading {
+    height: auto;
+    min-height: 25px;
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+    gap: 5px;
+  }
+  .in-game .table-heading > div {
+    order: 0;
+    width: auto;
+    gap: 6px;
+  }
+  .in-game .table-heading .subtle {
+    font-size: 9px;
+  }
+  .in-game .table-heading .mode-badge {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+  .in-game .table-heading .connection {
+    display: none;
+  }
+  .in-game .table-heading .text-button {
+    font-size: 10px;
+  }
+  .board-tabs {
+    display: flex;
+    gap: 5px;
+    margin: 4px 0 6px;
+  }
+  .board-tabs button {
+    flex: 1;
+    padding: 5px 4px;
+    font-size: 11px;
+    background: #1a302a;
+    border-color: #8b94663b;
+  }
+  .board-tabs button[aria-pressed='true'] {
+    background: #d4bd83;
+    color: #203124;
+    border-color: #eedcaf;
+    font-weight: 700;
+  }
+  .mobile-summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 7px;
+    margin: 0 0 6px;
+    background: #1b2b27;
+    border: 1px solid #7e946530;
+    border-radius: 5px;
+    line-height: 1.2;
+  }
+  .mobile-summary > div {
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    gap: 4px;
+  }
+  .mobile-summary > div > span {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    font-size: 11px;
+  }
+  .mobile-summary .jewel {
+    width: 14px;
+    height: 14px;
+  }
+  .summary-score {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    color: #f3dca2;
+    font-size: 11px;
+  }
+  .mobile-summary > small {
+    font-size: 8px;
+    color: #aebda8;
+  }
+  .in-game .game-layout {
+    height: auto;
+    display: block;
+  }
+  .in-game .players-panel,
+  .in-game .right-panel {
+    display: none;
+    overflow: visible;
+  }
+  .in-game .board-view-players .players-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .in-game .board-view-court .right-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .in-game .board-view-players .market-panel,
+  .in-game .board-view-court .market-panel {
+    display: none;
+  }
+  .in-game .players-panel > .log {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .in-game .players-panel > .text-button {
+    display: inline-flex;
+    grid-column: 1/-1;
+  }
+  .in-game .market-panel {
+    display: grid;
+    padding: 7px;
+    gap: 5px;
+    min-height: 0;
+  }
+  .in-game .turn-banner {
+    min-height: 29px;
+    padding: 5px 7px;
+  }
+  .in-game .turn-banner strong {
+    font-size: 11px;
+  }
+  .in-game .market-label {
+    height: 17px;
+  }
+  .in-game .market-label h2 {
+    font-size: 12px;
+  }
+  .in-game .market-label > span {
+    font-size: 8px;
+  }
+  .in-game .market-cards {
+    grid-template-rows: repeat(3, 112px);
+    gap: 7px;
+  }
+  .in-game .market-row {
+    gap: 5px;
+    padding-left: 3px;
+  }
+  .in-game .deck-back {
+    width: 17px;
+    flex-basis: 17px;
+    min-height: 70px;
+    gap: 4px;
+  }
+  .in-game .deck-back svg,
+  .in-game .deck-back span {
+    display: none;
+  }
+  .in-game .deck-back strong {
+    font-size: 13px;
+  }
+  .in-game .card-grid {
+    gap: 5px;
+  }
+  .in-game .trade-card {
+    grid-template-rows: 25px minmax(10px, 1fr) 40px;
+    border-radius: 5px;
+  }
+  .in-game .card-statbar {
+    padding: 3px 3px;
+    gap: 2px;
+  }
+  .in-game .card-prestige {
+    gap: 2px;
+  }
+  .in-game .card-prestige b {
+    font-size: 17px;
+  }
+  .in-game .card-prestige svg {
+    width: 10px;
+    height: 10px;
+  }
+  .in-game .card-bonus {
+    gap: 2px;
+  }
+  .in-game .card-bonus b {
+    font-size: 9px;
+  }
+  .in-game .card-bonus .jewel {
+    width: 13px;
+    height: 13px;
+  }
+  .in-game .card-info {
+    padding: 3px;
+  }
+  .in-game .card-info > span {
+    font-size: 9px;
+    line-height: 10px;
+    margin-bottom: 2px;
+  }
+  .in-game .costs {
+    gap: 2px;
+    min-height: 13px;
+  }
+  .in-game .costs span {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+    font-size: 9px;
+  }
+  .in-game .buy-ribbon {
+    font-size: 9px;
+    padding: 3px 4px;
+    bottom: 2px;
+    right: 2px;
+    gap: 1px;
+  }
+  .in-game .buy-ribbon svg {
+    width: 10px;
+    height: 10px;
+  }
+  .in-game .bank-panel {
+    padding: 7px;
+    margin: 0;
+  }
+  .in-game .bank-tokens {
+    margin: 7px 0;
+    gap: 5px;
+  }
+  .in-game .bank-token {
+    width: 34px;
+    height: 34px;
+  }
+  .in-game .bank-token .jewel {
+    width: 23px;
+    height: 23px;
+  }
+  .in-game .bank-heading > span {
+    font-size: 8px;
+  }
+  .in-game .bank-actions {
+    gap: 5px;
+  }
+  .in-game .bank-actions > span {
+    font-size: 9px;
+    max-width: 165px;
+  }
+  .in-game .bank-actions .primary {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  .in-game .player-panel {
+    margin: 0;
+  }
+  .in-game .mini-wallet > span {
+    font-size: 10px;
+  }
+  .in-game .mini-wallet .jewel {
+    width: 12px;
+    height: 12px;
+  }
+  .in-game .right-panel .nobles-panel {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .in-game .right-panel .reserve-panel {
+    margin: 0;
+  }
+  .in-game .right-panel .tools-panel {
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1fr;
+  }
+  .in-game .right-panel .court-companion {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .in-game .right-panel .noble {
+    gap: 5px;
+    padding: 5px;
+  }
+  .in-game .right-panel .noble .portrait {
+    width: 32px;
+    height: 32px;
+  }
+  .in-game .noble-copy strong {
+    font-size: 10px;
+  }
+  .in-game .noble-points {
+    font-size: 14px;
+  }
+  .in-game .noble-cost {
+    gap: 2px;
+  }
+  .in-game .noble-cost > span {
+    font-size: 8px;
+  }
+  .in-game .noble-cost .jewel {
+    width: 10px;
+    height: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .in-game .table-heading .subtle {
+    font-size: 8px;
+  }
+  .in-game .card-bonus b {
+    font-size: 8px;
+  }
+  .in-game .card-bonus .jewel {
+    width: 11px;
+  }
+  .in-game .card-prestige b {
+    font-size: 15px;
+  }
+  .in-game .card-prestige svg {
+    display: none;
+  }
+  .in-game .costs {
+    gap: 1px;
+  }
+  .in-game .costs span {
+    width: 11px;
+    height: 11px;
+    flex-basis: 11px;
+    font-size: 8px;
+  }
+  .in-game .market-label > span {
+    font-size: 7px;
+  }
+  .mobile-summary {
+    gap: 5px;
+  }
+}
 
-@media(max-width:1050px){.in-game .card-info>span{display:none}.in-game .costs{flex-wrap:wrap;gap:2px;align-content:center;height:34px}.in-game .costs span{width:16px;height:16px;flex-basis:16px;font-size:11px}}
-@media(max-width:760px){.mobile-discounts{display:flex;align-items:center;justify-content:space-around;gap:6px;margin:-3px 0 6px;padding:3px 7px;color:#aebda8;font-size:9px}.mobile-discounts>span{display:flex;align-items:center;gap:3px}.mobile-discounts b{color:#e4e9d8;font-size:11px}.mobile-discounts .jewel{width:12px;height:12px}}
+@media (max-width: 1050px) {
+  .in-game .card-info > span {
+    display: none;
+  }
+  .in-game .costs {
+    flex-wrap: wrap;
+    gap: 2px;
+    align-content: center;
+    height: 34px;
+  }
+  .in-game .costs span {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .mobile-discounts {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 6px;
+    margin: -3px 0 6px;
+    padding: 3px 7px;
+    color: #aebda8;
+    font-size: 9px;
+  }
+  .mobile-discounts > span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .mobile-discounts b {
+    color: #e4e9d8;
+    font-size: 11px;
+  }
+  .mobile-discounts .jewel {
+    width: 12px;
+    height: 12px;
+  }
+}

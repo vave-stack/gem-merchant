@@ -72,12 +72,29 @@ export const nobles: readonly Character[] = [
   },
 ];
 
-type Scene = 'opening' | 'turn' | 'waiting' | 'buy' | 'reserve' | 'take' | 'exchange' | 'rest' | 'noble' | 'full' | 'close' | 'win' | 'lose';
+type Scene =
+  | 'opening'
+  | 'turn'
+  | 'waiting'
+  | 'buy'
+  | 'reserve'
+  | 'take'
+  | 'exchange'
+  | 'rest'
+  | 'noble'
+  | 'full'
+  | 'close'
+  | 'win'
+  | 'lose';
 
 const lines: readonly Record<Scene, readonly string[]>[] = [
   {
     opening: ['今天的目标：让账簿多记一座矿场！', '翡翠港，准备迎接一位新商人吧。'],
-    turn: ['先看宝石，再看机会。我要出手了。', '这次，买下一点属于自己的未来。', '我的帝国，正在一颗一颗地长大。'],
+    turn: [
+      '先看宝石，再看机会。我要出手了。',
+      '这次，买下一点属于自己的未来。',
+      '我的帝国，正在一颗一颗地长大。',
+    ],
     waiting: ['让我看看下一座矿场在哪里……', '别小看这本小账簿，迟早会写满的。'],
     buy: ['成交！给我的商会再挂一块招牌。', '又一座！我得把地图画大一点了。'],
     reserve: ['这座先替我留着，我很快回来。', '先盖个印章：未来属于我。'],
@@ -92,7 +109,11 @@ const lines: readonly Record<Scene, readonly string[]>[] = [
   },
   {
     opening: ['茶已经泡好，账也准备算清楚了。', '欢迎入席。愿我们都能做成好生意。'],
-    turn: ['让我算算……这一笔，很合适。', '价格写在牌上，机会藏在顺序里。', '先铺好路，再走进宫殿。'],
+    turn: [
+      '让我算算……这一笔，很合适。',
+      '价格写在牌上，机会藏在顺序里。',
+      '先铺好路，再走进宫殿。',
+    ],
     waiting: ['不急，我的茶还温着。', '我喜欢看市场，也喜欢看人。'],
     buy: ['成交。这笔投资，我很满意。', '再添一座工坊，生意会自己长起来。'],
     reserve: ['请贴上我的名字，谢谢。', '有些机会，需要先留个座位。'],
@@ -122,7 +143,11 @@ const lines: readonly Record<Scene, readonly string[]>[] = [
   },
   {
     opening: ['眼睛擦亮，好东西可不等人。', '今天的集市很热闹，我已经看中了几件。'],
-    turn: ['让我瞧瞧，哪颗宝石在对我眨眼？', '好眼力，再加一点点耐心。', '别看我在笑，我可一直在算。'],
+    turn: [
+      '让我瞧瞧，哪颗宝石在对我眨眼？',
+      '好眼力，再加一点点耐心。',
+      '别看我在笑，我可一直在算。',
+    ],
     waiting: ['慢慢挑，我顺便看看你的眼光。', '如果宝石会说话，我猜它们都想跟我走。'],
     buy: ['看吧，我就说它值得这个价。', '成交！这回是眼光赚了钱。'],
     reserve: ['漂亮的东西，要先放进自己的盒子里。', '这张我先订了，免得一会儿舍不得。'],
@@ -143,7 +168,7 @@ export function getMerchantTitle(player: Player): string {
   if (player.p >= 10) return '商会领袖';
   if (player.p >= 5) return '珠宝行家';
   if (player.b.reduce((sum, n) => sum + n, 0) >= 3) return '工坊掌柜';
-  if (player.b.some(n => n > 0)) return '新晋店主';
+  if (player.b.some((n) => n > 0)) return '新晋店主';
   return '旅行商人';
 }
 
@@ -162,7 +187,7 @@ export function getCharacterLine(game: Game, seat: number): string {
   } else if (seat === game.turn) {
     if (player.p >= modes[game.mode].goal - 3) scene = 'close';
     else if (player.g.reduce((sum, n) => sum + n, 0) >= 9) scene = 'full';
-    else if (game.round === 1 && player.b.every(n => n === 0)) scene = 'opening';
+    else if (game.round === 1 && player.b.every((n) => n === 0)) scene = 'opening';
     else if (game.mode === 'guild' && game.round % 3 === 1) {
       return `${gems[game.event]}行情正好，这回可以少付一颗。`;
     } else scene = 'turn';

@@ -19,6 +19,14 @@ next-env.d.ts
 
 # Test output
 /coverage/
+*.log
+*.tar
+*.tar.gz
+*.zip
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
 
 # Package-manager logs
 npm-debug.log*
@@ -43,3 +51,5 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+Thumbs.db
+Desktop.ini
