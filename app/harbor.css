@@ -1,0 +1,407 @@
+.harbor-home {
+  --brass: #d9b980;
+  --ink: #091a20;
+  color: #f4eddc;
+  background: var(--ink);
+  min-height: 100svh;
+  font:
+    16px/1.6 'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+}
+.harbor-cover {
+  position: relative;
+  isolation: isolate;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  height: clamp(480px, 70svh, 850px);
+  background: #112a32;
+  overflow: hidden;
+}
+.harbor-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url('/art/harbor-night.webp'), url('/art/locations.webp');
+  background-size:
+    cover,
+    300% auto;
+  background-position:
+    63% 50%,
+    50% 60%;
+  background-repeat: no-repeat;
+}
+.harbor-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #07161ee8 0%, #07161ebf 26%, #07161e33 58%, transparent 80%),
+    linear-gradient(0deg, #091a20 0%, transparent 19%, transparent 80%, #07131dbd);
+}
+.harbor-mast,
+.harbor-hero,
+.harbor-tables {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(23px, 5.75vw, 108px);
+}
+.harbor-mast {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  position: relative;
+}
+.harbor-mast:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: clamp(23px, 5.75vw, 108px);
+  right: clamp(23px, 5.75vw, 108px);
+  height: 1px;
+  background: linear-gradient(90deg, #d6b98173, #d6b9810c);
+}
+.harbor-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #f3e0b3;
+  font:
+    600 22px/1.2 'Noto Serif SC',
+    serif;
+  letter-spacing: 0.1em;
+}
+.harbor-mark > span {
+  display: grid;
+  place-items: center;
+  color: #f4d59d;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #b99a67;
+  transform: rotate(45deg);
+  outline: 1px solid #d6b98144;
+  outline-offset: 3px;
+  background: #10252dcc;
+}
+.harbor-mark svg {
+  transform: rotate(-45deg);
+}
+.harbor-mark small {
+  display: block;
+  font: 12px/1.8 system-ui;
+  color: #c0c9c6;
+  letter-spacing: 0.23em;
+}
+.harbor-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  background: #0b1e27b8;
+  border: 1px solid #d4bc854d;
+  border-radius: 24px;
+  padding: 9px 16px;
+  color: #eee6d8;
+  font-size: 14px;
+}
+.harbor-hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: 18px;
+  padding-bottom: 36px;
+}
+.harbor-hero-copy {
+  max-width: 640px;
+}
+.harbor-series {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #ead39f;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+.harbor-series > span {
+  width: 34px;
+  height: 1px;
+  background: #b9955b;
+}
+.harbor-home h1 {
+  margin: 14px 0 12px;
+  font:
+    600 clamp(64px, 7.6vw, 124px)/1.23 'Noto Serif SC',
+    'Songti SC',
+    SimSun,
+    serif;
+  letter-spacing: 0.055em;
+  color: #fff1cb;
+  text-shadow: 0 3px 28px #0007;
+}
+.harbor-hero p {
+  font:
+    400 clamp(16px, 1.36vw, 21px)/1.85 'Noto Serif SC',
+    'Microsoft YaHei',
+    serif;
+  color: #e4e7df;
+  margin: 0 0 25px;
+  text-shadow: 0 1px 6px #000a;
+}
+.harbor-embark {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  color: #241d13;
+  background: linear-gradient(115deg, #f4dca5, #d9af6b);
+  padding: 10px 29px;
+  border: 1px solid #f3d9a5;
+  border-radius: 5px;
+  box-shadow:
+    0 4px 24px #0005,
+    inset 0 0 0 2px #c59b5b;
+}
+.harbor-embark:hover:not(:disabled) {
+  background: #f8e6bd;
+  box-shadow: 0 0 22px #dab37155;
+}
+.harbor-tables {
+  padding-top: clamp(14px, 3vh, 40px);
+  padding-bottom: 30px;
+}
+.harbor-dock-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c7a768;
+  margin-bottom: 15px;
+}
+.harbor-dock-heading h2 {
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: #f0e3c9;
+}
+.harbor-dock-heading > span {
+  height: 1px;
+  background: linear-gradient(90deg, #b49a7055, transparent);
+  flex: 1;
+}
+.harbor-table-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.harbor-table {
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  gap: clamp(12px, 1.55vw, 24px);
+  padding: 0 17px 0 0;
+  height: clamp(94px, 13vh, 144px);
+  border: 1px solid #9c977749;
+  border-radius: 7px;
+  background: linear-gradient(115deg, #1e343a, #10252a);
+  color: #f1e8d3;
+}
+.harbor-table:hover:not(:disabled) {
+  background: linear-gradient(115deg, #28454b, #183037);
+  border-color: #cfb988;
+  transform: translateY(-2px);
+}
+.harbor-thumb {
+  height: 100%;
+  width: 29%;
+  flex: none;
+  background: url('/art/locations.webp') no-repeat;
+  background-size: 300% 100%;
+  mask-image: linear-gradient(90deg, black 78%, transparent);
+}
+.harbor-table-shop .harbor-thumb {
+  background-position: 100% 50%;
+}
+.harbor-table-port .harbor-thumb {
+  background-position: center;
+}
+.harbor-table-mine .harbor-thumb {
+  background-position: left;
+}
+.harbor-table-copy {
+  min-width: 0;
+  flex: 1;
+}
+.harbor-table strong {
+  display: block;
+  font:
+    600 clamp(18px, 1.6vw, 25px)/1.6 'Noto Serif SC',
+    serif;
+  letter-spacing: 0.08em;
+}
+.harbor-table small {
+  font-size: 13px;
+  color: #bdc8c5;
+}
+.harbor-table-icon {
+  color: #bda578;
+  flex: none;
+}
+.harbor-return {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #132b30;
+  color: #f4d8a4;
+  border-color: #a58a5c;
+}
+@media (max-width: 850px) {
+  .harbor-table-icon {
+    display: none;
+  }
+  .harbor-table-list {
+    gap: 10px;
+  }
+  .harbor-mast {
+    height: 70px;
+  }
+  .harbor-table small {
+    font-size: 12px;
+  }
+  .harbor-table {
+    gap: 9px;
+    padding-right: 7px;
+  }
+  .harbor-thumb {
+    width: 27%;
+  }
+}
+@media (max-width: 600px) {
+  .harbor-mast,
+  .harbor-hero,
+  .harbor-tables {
+    padding-inline: 22px;
+  }
+  .harbor-mast {
+    height: 66px;
+  }
+  .harbor-mark {
+    font-size: 18px;
+  }
+  .harbor-mark > span {
+    width: 29px;
+    height: 29px;
+  }
+  .harbor-mark svg {
+    width: 20px;
+  }
+  .harbor-mark small {
+    font-size: 10px;
+  }
+  .harbor-rule {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+  .harbor-cover {
+    height: clamp(418px, 60svh, 630px);
+    min-height: 0;
+  }
+  .harbor-atmosphere {
+    background-position:
+      70% 45%,
+      50% 60%;
+  }
+  .harbor-cover::before {
+    background:
+      linear-gradient(0deg, #091a20 0%, #091a20ab 28%, #091a2026 70%, #091a20a6),
+      linear-gradient(90deg, #07161e7a, transparent 85%);
+  }
+  .harbor-hero {
+    align-items: flex-end;
+    padding-top: 35px;
+    padding-bottom: 20px;
+  }
+  .harbor-home h1 {
+    font-size: clamp(55px, 13.5vw, 80px);
+    margin: 8px 0;
+  }
+  .harbor-series {
+    font-size: 12px;
+  }
+  .harbor-hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 17px;
+  }
+  .harbor-embark {
+    font-size: 15px;
+    min-height: 44px;
+    padding: 8px 22px;
+  }
+  .harbor-tables {
+    padding-top: 10px;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .harbor-table-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .harbor-table {
+    height: clamp(64px, 9svh, 82px);
+    padding-right: 17px;
+    gap: 14px;
+  }
+  .harbor-table-icon {
+    display: block;
+    width: 20px;
+  }
+  .harbor-thumb {
+    width: 22%;
+    background-size: 300% auto;
+  }
+  .harbor-table-copy {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .harbor-table strong {
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+  .harbor-table small {
+    font-size: 12px;
+  }
+  .harbor-dock-heading {
+    margin-bottom: 10px;
+  }
+  .harbor-dock-heading h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 380px) {
+  .harbor-thumb {
+    width: 20%;
+  }
+  .harbor-table-copy {
+    display: block;
+  }
+  .harbor-table-copy small {
+    display: block;
+  }
+  .harbor-table {
+    height: 65px;
+  }
+}

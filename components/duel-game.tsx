@@ -20,6 +20,7 @@ import {
   Shield,
   Eye,
   Trophy,
+  Anchor,
 } from 'lucide-react';
 import {
   createDuel,
@@ -46,7 +47,33 @@ import {
   type DuelCard,
 } from '../lib/duel';
 import { duelBot } from '../lib/duel-ai';
+import { jewelTitle } from '../lib/trade-plan';
+import TradePlan from './trade-plan';
+import { Bookmark } from 'lucide-react';
+import {
+  createStoryCampaign,
+  fulfillStoryCommission,
+  nextStoryChapter,
+  retryStoryChapter,
+  startStoryChapter,
+  storyAct,
+  storyBot,
+  storyChapter,
+  storyCommission,
+  storyOffer,
+  STORY_SAVE_KEY,
+  type StoryCampaign,
+  type StoryOfferId,
+} from '../lib/harbor-story';
+import {
+  StoryChapterScreen,
+  StoryCommission,
+  StoryDuelHud,
+  StoryJournal,
+  StoryOutcome,
+} from './harbor-story';
 type Room = { id: string; pid: string; revision: number; game: DuelGame };
+export type DuelEntry = 'story' | 'bot' | 'local' | 'online' | 'rules';
 const shortPower = { turn: '再动', gem: '同色', privilege: '特权', steal: '夺取' };
 const powerNames = { turn: '再行动', gem: '同色宝石', privilege: '获得特权', steal: '拿取对手' };
 const powerText = {
@@ -64,7 +91,7 @@ function Jewel({ color, n }: { color: number; n?: number }) {
       ) : color === 6 ? (
         <span className="d-coin">✦</span>
       ) : (
-        <Gem size={20} />
+        <i className="h-facet" aria-hidden="true" />
       )}
       {n !== undefined && <b>{n}</b>}
     </span>
@@ -142,20 +169,22 @@ function Card({
   me,
   onClick,
   inspectOnly = false,
+  tracked = false,
 }: {
   id: number;
   me: DuelPlayer;
   onClick: () => void;
   inspectOnly?: boolean;
+  tracked?: boolean;
 }) {
   const c = cardById(id),
     buy = canBuy(me, c),
     due = price(me, c);
   return (
     <button
-      className={'d-card ' + (buy && !inspectOnly ? 'afford' : '')}
+      className={'d-card ' + (buy && !inspectOnly ? 'afford ' : '') + (tracked ? 'tracked' : '')}
       onClick={onClick}
-      aria-label={`${c.wild ? '变色' : c.color === null ? '珍藏' : GEM_NAMES[c.color]}，${c.tier + 1}级，${c.points}声望，${c.crowns}皇冠${buy ? '，可购买' : ''}`}
+      aria-label={`${jewelTitle(c)}，${c.wild ? '变色' : c.color === null ? '珍藏' : GEM_NAMES[c.color]}，${c.tier + 1}级，${c.points}声望，${c.crowns}皇冠${buy ? '，可购买' : ''}${tracked ? '，追踪中' : ''}`}
     >
       <div className="d-card-stats">
         <span className="d-prestige">
@@ -182,14 +211,20 @@ function Card({
       <div
         className="d-card-art"
         style={{
-          backgroundImage: "url('./art/locations.webp')",
-          backgroundPosition: `${c.tier * 50}% 50%`,
-          backgroundSize: '300% auto',
+          backgroundImage:
+            c.color !== null
+              ? `url('/art/jewels/t${c.tier + 1}-c${c.color}.webp')`
+              : `url('/art/harbor-ch${c.tier + 1}.webp')`,
+          backgroundPosition: 'center',
+          backgroundSize: c.color !== null ? 'contain' : 'cover',
         }}
       >
-        <span className="d-card-name">
-          {c.wild ? '流光宝石' : c.color === null ? '王室珍藏' : ['初光', '远航', '瑰宝'][c.tier]}
-        </span>
+        <span className="d-card-name">{jewelTitle(c)}</span>
+        {tracked && (
+          <span className="h-pin-marker" aria-hidden="true">
+            <Bookmark size={12} />
+          </span>
+        )}
         {buy && !inspectOnly && (
           <span className="d-afford">
             <Check size={12} />
@@ -255,11 +290,13 @@ function Card({
 function Stats({
   p,
   index,
+  storyMatch = false,
   current,
   onCards,
 }: {
   p: DuelPlayer;
   index: number;
+  storyMatch?: boolean;
   current: boolean;
   onCards: () => void;
 }) {
@@ -279,21 +316,23 @@ function Stats({
         </span>
       </header>
       <div className="d-victory-tracks">
-        <span title="20 声望获胜">
+        <span title={storyMatch ? '总声望' : '20 声望获胜'}>
           <Star size={15} />
           <b>{prestige(p)}</b>
-          <small>/20</small>
+          <small>{storyMatch ? '声望' : '/20'}</small>
         </span>
-        <span title="10 皇冠获胜">
+        <span title={storyMatch ? '皇冠' : '10 皇冠获胜'}>
           <Crown size={15} />
           <b>{crowns(p)}</b>
-          <small>/10</small>
+          <small>{storyMatch ? '皇冠' : '/10'}</small>
         </span>
-        <span title="同一颜色的卡牌累计 10 声望获胜">
-          <Gem size={15} />
-          <b>{Math.max(...scores)}</b>
-          <small>/10</small>
-        </span>
+        {!storyMatch && (
+          <span title="同一颜色的卡牌累计 10 声望获胜">
+            <Gem size={15} />
+            <b>{Math.max(...scores)}</b>
+            <small>/10</small>
+          </span>
+        )}
       </div>
       <div className="d-wallet">
         {p.tokens.map((n, i) => (
@@ -323,20 +362,34 @@ function Stats({
     </section>
   );
 }
-export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
-  const [game, setGame] = useState<DuelGame | null>(null),
+export default function DuelApp({
+  onLegacy,
+  onHarbor,
+  entry = 'bot',
+}: {
+  onLegacy: () => void;
+  onHarbor?: () => void;
+  entry?: DuelEntry;
+}) {
+  const isStory = entry === 'story';
+  const [trackedByPlayer, setTrackedByPlayer] = useState<Record<string, number | null>>({});
+  const [story, setStory] = useState<StoryCampaign | null>(null);
+  const [showStoryMatch, setShowStoryMatch] = useState(false);
+  const [duelGame, setGame] = useState<DuelGame | null>(null),
     [room, setRoom] = useState<Room | null>(null),
     [name, setName] = useState('旅行商人'),
-    [kind, setKind] = useState<'bot' | 'local' | 'online'>('bot'),
+    [kind, setKind] = useState<'bot' | 'local' | 'online'>(
+      entry === 'local' || entry === 'online' ? entry : 'bot',
+    ),
     [code, setCode] = useState(''),
     [resume, setResume] = useState(false),
     [busy, setBusy] = useState(false),
     [online, setOnline] = useState(true),
     [toast, setToast] = useState(''),
     [tab, setTab] = useState<'market' | 'board' | 'players'>('market'),
-    [modal, setModal] = useState<'rules' | 'exit' | 'reserves' | 'refill' | 'surrender' | null>(
-      null,
-    ),
+    [modal, setModal] = useState<
+      'rules' | 'exit' | 'reserves' | 'refill' | 'surrender' | 'journal' | 'commission' | null
+    >(entry === 'rules' ? 'rules' : null),
     [detail, setDetail] = useState<number | null>(null),
     [inventory, setInventory] = useState<number | null>(null),
     [selected, setSelected] = useState<number[]>([]),
@@ -345,6 +398,8 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
     [payment, setPayment] = useState<number[] | null>(null),
     [handoff, setHandoff] = useState(false),
     [soundOn, setSoundOn] = useState(false);
+  const game = isStory ? (showStoryMatch ? (story?.game ?? null) : null) : duelGame;
+  const commission = story && isStory ? storyCommission(story) : null;
   const token = useRef(''),
     roomRef = useRef<Room | null>(null),
     pending = useRef(false),
@@ -379,6 +434,28 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
     } catch {}
   }
   useEffect(() => {
+    if (isStory) {
+      let playerName = '旅行商人';
+      try {
+        playerName = localStorage.getItem('duel-name') || playerName;
+        const saved = JSON.parse(
+          localStorage.getItem(STORY_SAVE_KEY) || 'null',
+        ) as StoryCampaign | null;
+        if (
+          saved?.version === 1 &&
+          [0, 1, 2].includes(saved.chapter) &&
+          ['briefing', 'playing', 'won', 'lost', 'ending'].includes(saved.stage) &&
+          Array.isArray(saved.completed) &&
+          typeof saved.stats?.turns === 'number' &&
+          (saved.stage === 'briefing' || saved.game?.version === 1)
+        ) {
+          setStory(saved);
+          return;
+        }
+      } catch {}
+      setStory(createStoryCampaign(playerName));
+      return;
+    }
     try {
       token.current = localStorage.getItem('duel-token') || crypto.randomUUID();
       localStorage.setItem('duel-token', token.current);
@@ -395,20 +472,20 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
     } catch {
       token.current = crypto.randomUUID();
     }
-  }, []);
+  }, [isStory]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(''), 4000);
     return () => clearTimeout(t);
   }, [toast]);
   useEffect(() => {
-    if (game && !room) {
+    if (!isStory && game && !room) {
       try {
         localStorage.setItem('duel-save-v1', JSON.stringify({ game, kind }));
         setResume(true);
       } catch {}
     }
-  }, [game, room, kind]);
+  }, [game, room, kind, isStory]);
   useEffect(() => {
     setSelected([]);
     setUsePrivilege(false);
@@ -487,20 +564,60 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
     if (!game || room || game.status !== 'playing' || !game.players[game.turn].bot) return;
     const t = setTimeout(() => {
       try {
-        const action = duelBot(publicDuel(game, game.players[game.turn].id));
-        setGame(duelAct(game, game.players[game.turn].id, action));
+        const playerId = game.players[game.turn].id;
+        if (isStory && story) saveStory(storyAct(story, playerId, storyBot(story)));
+        else setGame(duelAct(game, playerId, duelBot(publicDuel(game, playerId))));
       } catch (e) {
         notify(String(e));
       }
     }, 650);
     return () => clearTimeout(t);
-  }, [game, room]);
+  }, [game, room, isStory, story]);
+  function saveStory(next: StoryCampaign) {
+    setStory(next);
+    try {
+      localStorage.setItem(STORY_SAVE_KEY, JSON.stringify(next));
+    } catch {}
+  }
+  function beginStory(offer: StoryOfferId) {
+    if (!story) return;
+    try {
+      saveStory(startStoryChapter(story, offer));
+      setShowStoryMatch(true);
+      setTab('board');
+    } catch (error) {
+      notify(error instanceof Error ? error.message : '无法开始章节');
+    }
+  }
+  function deliverStoryCommission() {
+    if (!story) return;
+    try {
+      saveStory(fulfillStoryCommission(story));
+      setSelected([]);
+      setUsePrivilege(false);
+      setModal(null);
+      chime();
+      notify('交付成功 · 已得特权');
+    } catch (error) {
+      notify(error instanceof Error ? error.message : '无法交付委托');
+    }
+  }
+  function continueStory() {
+    if (!story) return;
+    saveStory(story.stage === 'won' ? nextStoryChapter(story) : retryStoryChapter(story));
+    setShowStoryMatch(false);
+    setModal(null);
+    setInventory(null);
+    setDetail(null);
+  }
   async function move(action: DuelAction) {
     if (!active || !game || !me) return;
     try {
       if (room) {
         const next = await roomCall('act', { action });
         if (!next) return;
+      } else if (isStory && story) {
+        saveStory(storyAct(story, me.id, action));
       } else {
         const next = duelAct(game, me.id, action);
         setGame(next);
@@ -551,6 +668,13 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
     }
   }
   function leave() {
+    if (isStory) {
+      setShowStoryMatch(false);
+      setModal(null);
+      setDetail(null);
+      setInventory(null);
+      return;
+    }
     if (room) setCode(room.id);
     setGame(null);
     setRoom(null);
@@ -629,13 +753,25 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
     setPayment(p);
   }
   const ownPhase = active && game && ['color', 'steal', 'royal', 'discard'].includes(game.phase);
+  const trackedId = me ? trackedByPlayer[me.id] : null;
+  const target =
+    game &&
+    me &&
+    trackedId != null &&
+    (game.market.flat().includes(trackedId) || me.reserved.includes(trackedId))
+      ? cardById(trackedId)
+      : null;
+  const playing = game?.status === 'playing';
+  useEffect(() => {
+    if (!playing) setTrackedByPlayer({});
+  }, [playing]);
   return (
     <div className="duel-app">
       <header className="d-header">
-        <button className="d-brand" onClick={() => (game ? setModal('exit') : null)}>
+        <button className="d-brand" onClick={() => (game ? setModal('exit') : onHarbor?.())}>
           <Gem size={25} />
           <span>
-            宝石商人<small>翡翠港 · 标准双人对决</small>
+            宝石商人<small>翡翠港 · {isStory ? '失踪的信标' : '标准双人对决'}</small>
           </span>
         </button>
         <nav>
@@ -649,27 +785,37 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
             <BookOpen size={17} />
             <span>规则</span>
           </button>
-          {game && (
-            <button aria-label="大厅" onClick={() => setModal('exit')}>
-              <ChevronLeft size={17} />
-              <span>大厅</span>
+          {(game || onHarbor) && (
+            <button
+              aria-label={game ? (isStory ? '战役地图' : '大厅') : '返回翡翠港'}
+              onClick={() => (game ? setModal('exit') : onHarbor?.())}
+            >
+              {game ? <ChevronLeft size={17} /> : <Anchor size={17} />}
+              <span>{game ? (isStory ? '地图' : '大厅') : '翡翠港'}</span>
             </button>
           )}
         </nav>
       </header>
-      {!game ? (
+      {isStory && !game ? (
+        story && (
+          <StoryChapterScreen
+            key={`${story.seed}:${story.chapter}:${story.stage}`}
+            campaign={story}
+            onBegin={beginStory}
+            onResume={() => {
+              setTab(story.game?.phase === 'reserve' ? 'market' : 'board');
+              setShowStoryMatch(true);
+            }}
+            onRestart={() => saveStory(createStoryCampaign(story.name))}
+          />
+        )
+      ) : !game ? (
         <main className="d-lobby">
           <div className="d-lobby-hero">
-            <div className="d-kicker">一张牌，三条通往胜利的路</div>
-            <h1>
-              让下一颗宝石，
-              <br />
-              成为你的胜局。
-            </h1>
+            <div className="d-kicker">翡翠港商会 · 双人牌桌</div>
+            <h1>{kind === 'online' ? '好友牌桌' : kind === 'local' ? '同屏对弈' : '标准对决'}</h1>
             <p>
-              从矿场到王室，以折扣积累财富。
-              <br />
-              读懂棋盘的空隙，在对手之前完成你的珠宝传奇。
+              先买下矿石，攒出折扣；或拿走那颗黄金，把心仪的珠宝留给自己。率先达成下列任一目标，即可获胜。
             </p>
             <div className="d-goals">
               <span>
@@ -802,7 +948,14 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
         </main>
       ) : (
         me && (
-          <main className={'d-table view-' + tab}>
+          <main className={`d-table view-${tab}${isStory ? ' d-story-table' : ''}`}>
+            {isStory && story && (
+              <StoryDuelHud
+                campaign={story}
+                onJournal={() => setModal('journal')}
+                onCommission={() => setModal('commission')}
+              />
+            )}
             <div className="d-turnbar">
               <div>
                 <span className={'d-turn-light ' + (active ? 'mine' : '')} />
@@ -860,7 +1013,8 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                   <Stats
                     key={p.id}
                     p={p}
-                    index={i}
+                    index={i === 1 && isStory && story ? storyChapter(story).opponent.portrait : i}
+                    storyMatch={isStory}
                     current={game.turn === i}
                     onCards={() => setInventory(i)}
                   />
@@ -888,7 +1042,9 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                       ? '袋子装满啦，留下对下一张牌有用的宝石。'
                       : game.phase === 'reserve'
                         ? '我喜欢黄金，你来挑一张值得收藏的珠宝。'
-                        : '别只盯着总声望，同色 10 分也能摘得桂冠。'}
+                        : isStory
+                          ? '拿取宝石前，记得看看委托还缺什么。'
+                          : '别只盯着总声望，同色 10 分也能摘得桂冠。'}
                   </p>
                 </div>
               </aside>
@@ -921,7 +1077,13 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                               {game.deckCounts[t] ? '回合末补牌' : '牌库已空'}
                             </div>
                           ) : (
-                            <Card key={id} id={id} me={me} onClick={() => inspect(id)} />
+                            <Card
+                              key={id}
+                              id={id}
+                              me={me}
+                              tracked={target?.id === id}
+                              onClick={() => inspect(id)}
+                            />
                           ),
                         )}
                       </div>
@@ -955,6 +1117,21 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                 </div>
               </section>
               <aside className="d-board-panel">
+                {target && !handoff && (
+                  <TradePlan
+                    game={game}
+                    player={me}
+                    card={target}
+                    active={active}
+                    inspect={() => inspect(target.id)}
+                    clear={() => setTrackedByPlayer((pins) => ({ ...pins, [me.id]: null }))}
+                    preview={(line) => {
+                      setUsePrivilege(false);
+                      setSelected(line);
+                      setTab('board');
+                    }}
+                  />
+                )}
                 <div className="d-section-heading">
                   <h2>宝石棋盘</h2>
                   <span>袋中 {game.bag.length} 颗</span>
@@ -993,6 +1170,11 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                       selected.length > 0 &&
                       !chosen &&
                       isDuelLine(game.board, [...selected, i]);
+                    const neededForStory =
+                      c !== null &&
+                      commission &&
+                      !commission.fulfilled &&
+                      (commission.cost[c] ?? 0) > me.tokens[c];
                     return (
                       <button
                         key={i}
@@ -1001,15 +1183,21 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                           (c === null ? 'empty ' : '') +
                           (chosen ? 'selected ' : '') +
                           (next ? 'next ' : '') +
-                          (c === 6 ? 'gold ' : '')
+                          (c === 6 ? 'gold ' : '') +
+                          (neededForStory ? 'story-needed ' : '')
                         }
                         style={c !== null ? tint(c) : undefined}
                         disabled={!eligible}
-                        aria-label={`第${Math.floor(i / 5) + 1}行第${(i % 5) + 1}列：${c === null ? '空位' : GEM_NAMES[c]}`}
+                        aria-label={`第${Math.floor(i / 5) + 1}行第${(i % 5) + 1}列：${c === null ? '空位' : GEM_NAMES[c]}${neededForStory ? '（委托所需）' : ''}`}
                         aria-pressed={chosen}
                         onClick={() => chooseCell(i)}
                       >
                         {c === null ? <span className="d-board-dot">·</span> : <Jewel color={c} />}
+                        {neededForStory && (
+                          <span className="story-token-flag" aria-hidden="true">
+                            ◆
+                          </span>
+                        )}
                         {chosen && (
                           <span className="d-token-check">
                             <Check size={13} />
@@ -1034,7 +1222,7 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                   )}
                   <b>{selected.length}/3</b>
                 </div>
-                <div className="d-board-buttons">
+                <div className={'d-board-buttons' + (selected.length ? ' has-selection' : '')}>
                   <button
                     className="d-primary"
                     disabled={!active || game.phase !== 'main' || !isDuelLine(game.board, selected)}
@@ -1060,7 +1248,11 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
                   <RotateCcw size={15} />
                   补充棋盘<span>对手获得 1 特权</span>
                 </button>
-                <div className="d-board-foot">拿三颗同色或两颗珍珠，也会给对手特权。</div>
+                <div className="d-board-foot">
+                  {commission && !commission.fulfilled
+                    ? '◆ 标出了委托还需要的宝石。'
+                    : '拿三颗同色或两颗珍珠，也会给对手特权。'}
+                </div>
               </aside>
             </div>
           </main>
@@ -1077,13 +1269,7 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
           <div className="d-detail-card">
             <Card id={detail} me={me} inspectOnly onClick={() => {}} />
             <div>
-              <h3>
-                {cardById(detail).wild
-                  ? '变色珠宝'
-                  : cardById(detail).color === null
-                    ? '王室珍藏'
-                    : GEM_NAMES[cardById(detail).color!] + '珠宝'}
-              </h3>
+              <h3>{jewelTitle(cardById(detail))}</h3>
               <p>
                 {cardById(detail).points} 声望 · {cardById(detail).crowns} 皇冠 ·{' '}
                 {cardById(detail).bonus} 永久折扣
@@ -1162,9 +1348,22 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
               返回牌桌
             </button>
           </div>
-          {game.phase === 'main' && game.market.flat().includes(detail) && (
-            <p className="d-detail-tip">想预留？先在棋盘上拿一枚黄金，再选择此牌。</p>
-          )}
+          {game.phase === 'main' &&
+            (game.market.flat().includes(detail) || me.reserved.includes(detail)) && (
+              <button
+                className="h-track-action"
+                onClick={() => {
+                  const pin = target?.id === detail ? null : detail;
+                  setTrackedByPlayer((pins) => ({ ...pins, [me.id]: pin }));
+                  setDetail(null);
+                  setPayment(null);
+                  if (pin !== null) setTab('board');
+                }}
+              >
+                <Bookmark size={15} />
+                {target?.id === detail ? '取消追踪' : '追踪这张牌 · 查看取法'}
+              </button>
+            )}
         </Modal>
       )}
       {inventory !== null && game && me && (
@@ -1279,15 +1478,21 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
           title={
             {
               rules: '标准对决 · 玩法指南',
-              exit: '返回大厅？',
+              exit: isStory ? '离开当前交易？' : '返回大厅？',
               reserves: '我的秘密预留',
               refill: '补充宝石棋盘',
               surrender: '确认认输？',
+              journal: '委托手记',
+              commission: '交付石料',
             }[modal]
           }
           onClose={() => setModal(null)}
         >
-          {modal === 'rules' ? (
+          {modal === 'journal' && story ? (
+            <StoryJournal campaign={story} />
+          ) : modal === 'commission' && story ? (
+            <StoryCommission campaign={story} onDeliver={deliverStoryCommission} />
+          ) : modal === 'rules' ? (
             <Rules />
           ) : modal === 'reserves' && me && game ? (
             <>
@@ -1339,16 +1544,18 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
           ) : (
             <>
               <p>
-                {room
-                  ? '房间会保留，可凭房间码重连。离开不会跳过你的回合。'
-                  : '单机进度已自动保存，可从大厅继续。'}
+                {isStory
+                  ? '本章进度已保存。返回地图后，可以继续当前交易。'
+                  : room
+                    ? '房间会保留，可凭房间码重连。离开不会跳过你的回合。'
+                    : '单机进度已自动保存，可从大厅继续。'}
               </p>
               <div className="d-modal-actions">
                 <button className="d-secondary" onClick={() => setModal(null)}>
                   继续游戏
                 </button>
                 <button className="d-primary" onClick={leave}>
-                  返回大厅
+                  {isStory ? '返回战役地图' : '返回大厅'}
                 </button>
               </div>
               {active && (
@@ -1368,7 +1575,30 @@ export default function DuelApp({ onLegacy }: { onLegacy: () => void }) {
           </button>
         </Modal>
       )}
-      {game?.status === 'finished' && !modal && (
+      {game?.status === 'finished' && story && isStory && !modal && (
+        <Modal title={story.stage === 'won' ? '委托达成' : '交易落幕'} locked onClose={() => {}}>
+          <StoryOutcome
+            chapter={story.chapter}
+            title={story.stage === 'won' ? storyChapter(story).clue : storyChapter(story).title}
+            text={
+              story.stage === 'won'
+                ? storyChapter(story).reveal
+                : (game.winReason ?? '这一次没能完成委托。')
+            }
+            detail={
+              story.stage === 'won' ? storyOffer(story)?.result : '重试可以重新选择本章的委托。'
+            }
+            portrait={storyOffer(story)?.portrait ?? storyChapter(story).opponent.portrait}
+            failed={story.stage === 'lost'}
+            nextLabel={
+              story.stage === 'lost' ? '重试本章' : story.chapter === 2 ? '查看结局' : '前往下一章'
+            }
+            onNext={continueStory}
+            onLeave={leave}
+          />
+        </Modal>
+      )}
+      {game?.status === 'finished' && !isStory && !modal && (
         <Modal
           title={game.winner === me?.id ? '商会桂冠，属于你。' : '对局已结束'}
           locked

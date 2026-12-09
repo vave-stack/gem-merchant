@@ -1,0 +1,333 @@
+/* The chip rim stays neutral so different gems retain their cuts and color in a crowded market. */
+.d-jewel {
+  --stone: #e4f1fc;
+  --glint: #ffffff;
+  --shadow: #78a0ad;
+  --edge: #315365;
+}
+.d-jewel.c1 {
+  --stone: #459ce9;
+  --glint: #b4edff;
+  --shadow: #15529d;
+  --edge: #132e65;
+}
+.d-jewel.c2 {
+  --stone: #41c698;
+  --glint: #bafdd6;
+  --shadow: #157f59;
+  --edge: #164a45;
+}
+.d-jewel.c3 {
+  --stone: #f05f7c;
+  --glint: #ffd9cd;
+  --shadow: #b02152;
+  --edge: #621838;
+}
+.d-jewel.c4 {
+  --stone: #8e82a7;
+  --glint: #e1dbea;
+  --shadow: #4d4868;
+  --edge: #28263c;
+}
+.d-jewel .h-facet {
+  width: 91%;
+  height: 89%;
+  display: block;
+  position: relative;
+  background: conic-gradient(
+    from 9deg at 52% 44%,
+    var(--glint) 0deg 43deg,
+    var(--stone) 44deg 95deg,
+    var(--shadow) 96deg 165deg,
+    var(--edge) 166deg 202deg,
+    var(--stone) 204deg 263deg,
+    var(--glint) 264deg 303deg,
+    var(--stone) 305deg
+  );
+  clip-path: polygon(20% 9%, 80% 9%, 100% 38%, 50% 98%, 0% 38%);
+}
+.h-facet::after {
+  content: '';
+  position: absolute;
+  inset: 19% 21% 27%;
+  clip-path: inherit;
+  background: linear-gradient(130deg, var(--glint), var(--stone) 46%, var(--shadow));
+}
+.c1 .h-facet {
+  clip-path: polygon(50% 0, 81% 35%, 96% 65%, 87% 88%, 58% 100%, 29% 95%, 7% 76%, 9% 55%, 27% 25%);
+}
+.c2 .h-facet {
+  clip-path: polygon(23% 3%, 77% 3%, 94% 22%, 94% 78%, 77% 97%, 23% 97%, 6% 78%, 6% 22%);
+}
+.c3 .h-facet {
+  clip-path: polygon(48% 0, 80% 10%, 98% 42%, 88% 75%, 55% 99%, 23% 88%, 2% 57%, 12% 24%);
+}
+.c4 .h-facet {
+  clip-path: polygon(50% 0, 91% 24%, 100% 72%, 50% 100%, 0 72%, 9% 24%);
+}
+.duel-app {
+  background: radial-gradient(ellipse at 65% -30%, #264748 0%, transparent 63%), #0b1c23;
+  --d-border: #b5af912e;
+  --d-gold: #ebcc93;
+}
+.duel-app .d-header {
+  background: #10222b;
+  border-color: #b999614b;
+}
+.duel-app .d-market {
+  background: linear-gradient(145deg, #233b40, #172c32 75%);
+  border-color: #a8ac9548;
+}
+.duel-app .d-board-panel,
+.duel-app .d-player {
+  background: linear-gradient(145deg, #263a3e, #172b32);
+  border-color: #b1a07d4f;
+}
+.duel-app .d-player.current {
+  border-color: #c8ac77;
+}
+.duel-app .d-board {
+  background:
+    repeating-linear-gradient(108deg, #aaa08008 0 2px, transparent 2px 9px),
+    linear-gradient(140deg, #867959, #ac9976 48%, #7c6e54);
+  border-color: #c5ac77;
+  box-shadow:
+    0 4px 0 #4e4433,
+    inset 0 0 0 2px #e8d4a97a,
+    0 6px 15px #08181e55;
+}
+.duel-app .d-token:not(.empty) {
+  background: radial-gradient(ellipse at 40% 3%, #415660, #25343b 55%, #182328 90%);
+  border-color: #caba91;
+  box-shadow:
+    inset 0 0 0 1px #151f26,
+    inset 0 0 0 2px #9b8e6b,
+    0 2px 2px #2c261ec2;
+}
+.duel-app .d-token.gold {
+  background: radial-gradient(circle at 30% 10%, #8a713e, #564728 64%, #312b1e);
+  border-color: #f3d59b;
+}
+.duel-app .d-token.selected {
+  outline: 3px solid #b5ffdf;
+  box-shadow: 0 0 14px #85ffd6bf;
+}
+.duel-app .d-token .d-jewel {
+  width: 67%;
+  height: 67%;
+  filter: drop-shadow(0 1px 2px #000b);
+}
+.duel-app .d-token.next {
+  outline-color: #fff4c4;
+}
+.duel-app .d-card-stats {
+  background: #10232e;
+}
+.duel-app .d-card-bottom {
+  background: linear-gradient(120deg, #f1e7d0, #ded2b7);
+}
+.duel-app .d-costs .d-jewel {
+  filter: drop-shadow(0 0.5px 0.65px #253545);
+}
+.duel-app .d-card-art {
+  background-color: #020f0f;
+  background-repeat: no-repeat;
+}
+.duel-app .d-card-art:after {
+  background: linear-gradient(0deg, #06151de0, transparent 48%);
+}
+.duel-app .d-card-name {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 600;
+}
+.duel-app .d-card.afford .d-card-name {
+  bottom: auto;
+  top: 2px;
+  background: #15272dd9;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+.h-pin-marker {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  right: 3px;
+  color: #382c1b;
+  background: #ffdda0;
+  border-radius: 2px;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+}
+.duel-app .d-card.tracked:not(.afford) {
+  border-color: #eac380;
+  box-shadow: 0 0 0 1px #bfa1697a;
+}
+.duel-app .h-track-action,
+.h-plan-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffe5b0;
+  background: #3e392d;
+  border: 1px solid #a68b57;
+  border-radius: 5px;
+  min-height: 35px;
+  padding: 4px 10px;
+}
+.duel-app .h-track-action {
+  width: 100%;
+  margin: 2px 0 10px;
+}
+.h-plan {
+  background: #112b32;
+  border: 1px solid #a8936d72;
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin: 7px 0;
+}
+.h-plan-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #efd498;
+}
+.h-plan-heading button {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  min-height: 25px;
+  text-align: left;
+  font-weight: 600;
+}
+.h-plan-heading button:last-child {
+  margin-left: auto;
+  width: 29px;
+  display: grid;
+  place-items: center;
+  color: #b6c5c7;
+}
+.h-plan p {
+  font-size: 13px;
+  color: #cddadc;
+  margin: 2px 0 5px;
+  line-height: 1.4;
+}
+.duel-app .h-plan-action {
+  font-size: 12px;
+  min-height: 31px;
+}
+.duel-app:has(.d-lobby) {
+  background:
+    linear-gradient(90deg, #08191ee0 15%, #11242b60 65%, #0e202acf),
+    linear-gradient(0deg, #102028, transparent 88%),
+    url('/art/harbor-night.webp') center 45% / cover;
+}
+.duel-app .d-lobby-hero {
+  max-width: 490px;
+}
+.duel-app .d-lobby h1 {
+  font-size: clamp(40px, 5.4vw, 85px);
+  margin: 12px 0;
+  color: #ffedc6;
+  letter-spacing: 0.09em;
+}
+.duel-app .d-lobby-hero p {
+  color: #e0e4dd;
+  text-shadow: 0 1px 5px #001019;
+}
+.duel-app .d-lobby-config {
+  background: linear-gradient(135deg, #263c42f7, #10252cfb);
+  border-color: #a9946d82;
+  border-radius: 13px;
+}
+@media (min-width: 1151px) {
+  .duel-app .d-card {
+    grid-template-rows: 30px minmax(16px, 1fr) 51px;
+  }
+  .duel-app .d-card-power {
+    margin-bottom: 2px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1150px) {
+  .duel-app .d-card {
+    grid-template-rows: 29px minmax(16px, 1fr) 56px;
+  }
+}
+@media (max-width: 780px) {
+  .duel-app .d-card-name {
+    font-size: 10px;
+    left: 2px;
+    bottom: 2px;
+  }
+  .duel-app .d-lobby h1 {
+    font-size: 36px;
+  }
+  .duel-app .d-lobby-hero p {
+    font-size: 14px;
+  }
+  .duel-app .d-goals {
+    margin-top: 12px;
+  }
+  .duel-app .d-lobby-config {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .harbor-home * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 780px) {
+  .duel-app .view-board .d-board-panel {
+    padding: 9px 12px;
+  }
+  .duel-app .view-board .d-privilege-supply {
+    padding: 5px 0 7px;
+  }
+  .duel-app .view-board .d-board-help {
+    margin: 7px 0 2px;
+  }
+  .duel-app .view-board .d-selection {
+    margin: 0 0 4px;
+    min-height: 24px;
+  }
+  .view-board .h-plan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 6px;
+    margin: 3px 0 6px;
+    padding: 4px 7px;
+  }
+  .view-board .h-plan-heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .view-board .h-plan p {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 0 2px;
+  }
+  .view-board .h-plan .h-plan-action {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    min-height: 37px;
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  .view-board .h-plan .h-plan-action svg {
+    display: none;
+  }
+  .duel-app .view-board .d-board-buttons.has-selection {
+    position: sticky;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    z-index: 3;
+    padding: 3px;
+    background: #1a3037;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px #091b2099;
+  }
+}
